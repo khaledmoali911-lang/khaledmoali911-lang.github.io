@@ -1,0 +1,23 @@
+{
+  "versionCode": 101,
+  "versionName": "10.9.46",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.46.apk",
+  "notes": "تحديث: الفتحات (شفاط/ثابت/تي صغير) بقت جوه شاشة إضافة البند نفسها، والبند بعد الحفظ بقى شريط صغير بيتفتح بسهم. طول عود الألومنيوم بقى 650 سم، والأزاز الافتراضي مفرد 6 مم مع كل القطاعات، ووزن تي صغير داخل في حساب الوزن. زجاج الثابت والضرفة بالتخصيم الصح، وتاريخ المقايسة بيتحط لوحده. اتشال تاريخ إضافة البند وسعر الاسيبسر.",
+  "android": {
+    "version": "10.9.46",
+    "versionCode": 101,
+    "sizeBytes": 640741,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.46.apk",
+    "md5": "34e8cb876979dc3b907e85a768451a56"
+  },
+  "web": {
+    "version": "10.9.46",
+    "url": "https://alumaster-app.surge.sh/"
+  },
+  "windows": {
+    "version": "10.9.46",
+    "sizeBytes": 158979758,
+    "url": "https://latest--alumaster-win-10946.surge.sh/ALU-MASTER-Windows-10.9.46.zip",
+    "md5": "cc1799e95a7bf9e1710dcb93e864f4db"
+  }
+}
