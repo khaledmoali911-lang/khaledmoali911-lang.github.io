@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khaledmoali911-lang.github.io/sitemap.xml

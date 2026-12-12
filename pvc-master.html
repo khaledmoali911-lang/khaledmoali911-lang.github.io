@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVC MASTER | برنامج حساب قطاعات وتقطيع UPVC</title>
+<meta name="description" content="PVC MASTER لحساب قطاعات UPVC ومقاسات الزجاج والتسليح وقوائم التقطيع للشبابيك والأبواب الجرار والمفصلي. النسخة تحت التجربة.">
+<link rel="canonical" href="https://khaledmoali911-lang.github.io/pvc-master.html">
+<meta property="og:url" content="https://khaledmoali911-lang.github.io/pvc-master.html">
+<meta name="theme-color" content="#0a0f14">
+<link rel="icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PVC MASTER">
+<meta property="og:description" content="برنامج لقطاعات الـ UPVC: قطاعات، تسليح، زجاج، كاوتش، إكسسوارات، وقوائم تقطيع.">
+<meta property="og:image" content="https://khaledmoali911-lang.github.io/assets/og.jpg">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M2.5 15.5 15.5 2.5 21.5 8.5 8.5 21.5z"/><path d="M6.5 11.5l2 2M9.5 8.5l2 2M12.5 5.5l2 2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/><path d="M4 19h15"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h1M12 11h1M15.5 11h1M8.5 15h1M12 15h1M15.5 15h1M8.5 18.5h7"/></symbol>
+<symbol id="i-saw" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.2"/><circle cx="6.5" cy="17.5" r="2.2"/><path d="M8.3 8.3 20 20M8.3 15.7 20 4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5.5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13.5" cy="12" r="1"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.2 3.5a5 5 0 0 0-4.7 7.6L3.6 18l2.4 2.4 6.9-6.9a5 5 0 0 0 7.6-4.7l-3 3-2.6-.6-.6-2.6z"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17.5" rx="2"/><path d="M9.5 4V2.5h5V4"/><path d="M9.5 10h5M9.5 14h5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7-2.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 8h.01"/></symbol>
+<symbol id="i-beaker" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.4A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.6L14 9V3"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.2"/><circle cx="6.5" cy="17.5" r="2.2"/><path d="M8.3 8.3 20 20M8.3 15.7 20 4"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 8.5h2.2V5.6h-2.6c-2.3 0-3.9 1.5-3.9 3.9v1.9H8.1v3h2.1V21h3.1v-6.6h2.3l.4-3h-2.7V9.6c0-.7.4-1.1 1.2-1.1z" fill="currentColor" stroke="none"/></symbol>
+</defs>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="./">
+      <span class="brand-mark">خ</span>
+      <span class="brand-tx"><b>برامج خالد محمد</b><span>ALU MASTER · PVC MASTER · CutList</span></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="./">الرئيسية</a>
+      <a href="alu-master.html">ALU MASTER</a>
+      <a href="pvc-master.html" aria-current="page">PVC MASTER</a>
+      <a href="cutlist.html">CutList</a>
+      <a href="prices.html">الأسعار</a>
+      <a href="videos.html">الفيديوهات</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="phero">
+  <div class="wrap phero-in">
+    <span class="prog-ico pvc reveal" style="width:74px;height:74px;border-radius:20px;font-size:19px" aria-hidden="true">PVC</span>
+    <div class="reveal">
+      <h1>PVC MASTER <span class="badge">تحت التجربة</span></h1>
+      <p class="sub">برنامج لقطاعات الـ UPVC: القطاعات والتسليح والزجاج والكاوتش والإكسسوارات وقوائم التقطيع.</p>
+    </div>
+    <div class="phero-cta reveal">
+      <a class="btn btn-primary" href="#download">افتح البرنامج <span class="ar">←</span></a>
+      <a class="btn btn-ghost" href="https://wa.me/201501259591">كلّمنا</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="note reveal" style="margin-top:0">
+      <b>البرنامج لسه بيتجرّب:</b> بنجرّبه مع ناس شغالة في الـ UPVC قبل ما ينزل للكل. مش للبيع دلوقتي، ومفيش عليه اشتراك.
+    </div>
+    <div class="sec-h reveal" style="margin-top:30px"><div><h2>بيعمل إيه</h2><p>شغل الـ UPVC من القطاع لحد قائمة التقطيع.</p></div></div>
+    <div class="feats">
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg></div><h4>قطاعات UPVC</h4><p>أكتر من شركة وأكتر من نظام — جرار ومفصلي.</p></div>
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div><h4>التسليح</h4><p>حساب التسليح مع القطاع.</p></div>
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg></div><h4>الزجاج والكاوتش</h4><p>الزجاج والكاوتش محسوبين مع كل بند.</p></div>
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div><h4>الإكسسوارات</h4><p>إكسسوارات كل قطاع لوحدها.</p></div>
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-saw"/></svg></div><h4>قوائم التقطيع</h4><p>قائمة القطع والمقاسات جاهزة للورشة.</p></div>
+      <div class="feat reveal"><div class="fi"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg></div><h4>تخصيم بالمقاس</h4><p>خصم الحلق والضلفة على المقاس النهائي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><h2>افتح البرنامج</h2><p>نسخة المتصفح بتفتح على طول، وفي نسخة تجربة على أندرويد.</p></div></div>
+    <div class="dl">
+      <div class="dl-item reveal">
+        <span class="k">من المتصفح</span>
+        <h4>نسخة الويب</h4>
+        <p>بتفتح على الكمبيوتر أو الموبايل من غير تثبيت.</p>
+        <a class="btn btn-primary btn-sm" href="https://pvc-master-khaled.surge.sh/">افتح نسخة الويب</a>
+      </div>
+      <div class="dl-item reveal">
+        <span class="k">أندرويد</span>
+        <h4>نسخة تجربة (بيتا ٩)</h4>
+        <p>تطبيق منفصل بيتثبت جنب برامجك ومش بيلمسها، وتقدر تحذفه في أي وقت.</p>
+        <a class="btn btn-ghost btn-sm" href="https://pvc-master-200.surge.sh/PVC-MASTER-v2.0.0-beta.apk">حمّل نسخة التجربة</a>
+      </div>
+      <div class="dl-item reveal">
+        <span class="k">عندك ملاحظة؟</span>
+        <h4>قولّي</h4>
+        <p>البرنامج في مرحلة تجربة، وأي ملاحظة من حد شغال في الـ UPVC بتفرق.</p>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/201501259591">ابعت ملاحظتك</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>© 2026 خالد محمد — كل الحقوق محفوظة.</div>
+    <div class="ft-links">
+      <a href="./">الرئيسية</a>
+      <a href="alu-master.html">ALU MASTER</a>
+      <a href="cutlist.html">CutList</a>
+      <a href="prices.html">الأسعار</a>
+      <a href="videos.html">الفيديوهات</a>
+      <a href="https://wa.me/201501259591">واتساب</a>
+    </div>
+    <div class="ft-social">
+      <a href="https://www.facebook.com/people/Alu-Master-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%AE%D8%B5%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%84%D9%88%D9%85%D9%86%D9%8A%D9%88%D9%85/61597437026170/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg> صفحة ALU MASTER على فيسبوك</a>
+      <a href="https://www.facebook.com/profile.php?id=61597321379178" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg> ستوديو تصميم المطابخ 3D على فيسبوك</a>
+    </div>
+    <div>آخر تحديث: 12 ديسمبر 2026</div>
+  </div>
+</footer>
+
+<script defer src="assets/app.js"></script>
+</body>
+</html>
