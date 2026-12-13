@@ -1,23 +1,23 @@
 {
-  "versionCode": 107,
-  "versionName": "10.9.52",
-  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.52.apk",
-  "notes": "تحديث: الفتحات بقت متاحة على كل قطاعات PS 4800 وPS مفصلي (كانت بتقفل بالغلط)، وكلمة «السيري» اتغيرت لـ«القطاع» في كل الشاشات.",
+  "versionCode": 110,
+  "versionName": "10.9.55",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.55.apk",
+  "notes": "تحديث: تبويب جديد «كود القطاعات» في الإعدادات، تكتب فيه كود القطاع وكود الحلق (بومبيه / عادي / بدون بر) وكود الضلفة (عادية / دبل) وكود البر (كبير / صغير / عادي). الأكواد بتظهر في كشف المشتريات والطباعة والواتساب حسب النوع المختار في البند.",
   "android": {
-    "version": "10.9.52",
-    "versionCode": 107,
-    "sizeBytes": 648992,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.52.apk",
-    "md5": "716da0edc68eb9711d10ff492bf4201c"
+    "version": "10.9.55",
+    "versionCode": 110,
+    "sizeBytes": 653088,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.55.apk",
+    "md5": "2b11739d03c69ebed50325daa0e0c51d"
   },
   "web": {
-    "version": "10.9.52",
+    "version": "10.9.55",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.9.52",
-    "sizeBytes": 158986055,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.9.52.zip",
-    "md5": "eab65b6308930845bcd54b591a9e6621"
+    "version": "10.9.55",
+    "sizeBytes": 158989122,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.9.55.zip",
+    "md5": "4d0d92052992b03c4bd0bfc00bda61a5"
   }
 }
