@@ -1,23 +1,23 @@
 {
-  "versionCode": 102,
-  "versionName": "10.9.47",
-  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.47.apk",
-  "notes": "تحديث: الفتحات (شفاط/ثابت/تي صغير) جوه شاشة إضافة البند، والبند بقى شريط صغير بيتفتح بسهم، طول العود 650 سم، الأزاز الافتراضي مفرد 6 مم لكل القطاعات، وزن تي صغير، تاريخ المقايسة تلقائي، وشيلنا تاريخ البند وسعر الاسيبسر.\nوطلبات موافقة الأجهزة في لوحة التحكم بقت تبيّن نوع الجهاز.",
+  "versionCode": 107,
+  "versionName": "10.9.52",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.52.apk",
+  "notes": "تحديث: الفتحات بقت متاحة على كل قطاعات PS 4800 وPS مفصلي (كانت بتقفل بالغلط)، وكلمة «السيري» اتغيرت لـ«القطاع» في كل الشاشات.",
   "android": {
-    "version": "10.9.47",
-    "versionCode": 102,
-    "sizeBytes": 640741,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.47.apk",
-    "md5": "b7db34b9244f2df98a7d7f1247e04ff5"
+    "version": "10.9.52",
+    "versionCode": 107,
+    "sizeBytes": 648992,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.9.52.apk",
+    "md5": "716da0edc68eb9711d10ff492bf4201c"
   },
   "web": {
-    "version": "10.9.47",
+    "version": "10.9.52",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.9.47",
-    "sizeBytes": 158980196,
-    "url": "https://alumaster-win-10947.surge.sh/ALU-MASTER-Windows-10.9.47.zip",
-    "md5": "05fdce2eea169d9f9ef358a3b94c2f1c"
+    "version": "10.9.52",
+    "sizeBytes": 158986055,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.9.52.zip",
+    "md5": "eab65b6308930845bcd54b591a9e6621"
   }
 }
