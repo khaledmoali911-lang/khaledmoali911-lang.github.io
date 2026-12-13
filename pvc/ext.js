@@ -556,4 +556,4 @@ function fillXco() {
   var w = $('xserw'); if (w) w.style.display = v ? 'none' : '';
   if (!v) { fillXs(); return; }
   $('xs').innerHTML = libProfOpts(v, ''); var f = $('xs').querySelector('option:not([disabled])'); if (f) $('xs').value = f.value; setXgDef();
-  }
+}
