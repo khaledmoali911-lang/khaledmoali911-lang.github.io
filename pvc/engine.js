@@ -101,7 +101,10 @@ var AluEngine = (function () {
   }
   function kbMissing(p, item) {
     var need;
-    if (p.type === 'slide') need = ['leafW', 'leafOv', 'leafH', 'track', 'glass'].concat((item && item.screen) ? ['screenH'] : []);
+    if (p.type === 'slide') {
+      need = ['leafH', 'track', 'glass'].concat((item && item.screen) ? ['screenH'] : []);
+      if (!(p.leafAdd != null && p.leafAdd !== '')) need = need.concat(['leafW', 'leafOv']);
+    }
     else if (p.type === 'turn') need = ['leafDed', 'beadDed', 'glassClr'];
     else if (p.type === 'fixed') need = ['fixedBead', 'glassClr'];
     else return ['نوع الحساب'];
@@ -169,7 +172,8 @@ var AluEngine = (function () {
     add('حلق', 'حلق رأسي', H, fv);
     if (p.type === 'slide') {
       var n = n0;
-      var lw = R((W - p.leafW) / n + p.leafOv), lh = R(Hw - p.leafH);
+      /* beta.10b: كوم بن جرار — عرض الضلفة = (العرض + leafAdd) ÷ عدد الضلف (تصحيح خالد 14 ديسمبر) */
+      var lw = (p.leafAdd != null && p.leafAdd !== '') ? R((W + p.leafAdd) / n) : R((W - p.leafW) / n + p.leafOv), lh = R(Hw - p.leafH);
       add('سكينة', 'سكينة', W - p.track, 1);
       add('ضلفة', 'ضلفة عرض', lw, n * 2);
       add('ضلفة', 'ضلفة ارتفاع', lh, n * 2);
@@ -183,7 +187,7 @@ var AluEngine = (function () {
       G.push({ w: gw, h: gh, qty: n, lw: lw, lh: lh, dw: p.glass, dh: p.glass, thick: pvcGlassThick(gw * gh / 10000) });
       OG.forEach(function (g) { G.push(g); });
       acc.wheels = n * 2; acc.locks = n; acc.stoppers = n; acc.rubberM = (lw * 2 + lh * 2) * n / 100;
-      calc = { kb: 1, type: 'slide', W: W, H: H, Hw: Hw, n: n, leafW: p.leafW, leafOv: p.leafOv, lw: lw, lh: lh, leafH: p.leafH,
+      calc = { kb: 1, type: 'slide', W: W, H: H, Hw: Hw, n: n, leafW: p.leafW, leafOv: p.leafOv, leafAdd: (p.leafAdd != null && p.leafAdd !== '') ? +p.leafAdd : null, lw: lw, lh: lh, leafH: p.leafH,
         track: p.track, tw: R(W - p.track), glass: p.glass, gw: gw, gh: gh, screenH: p.screenH,
         screen: !!item.screen, sc: item.screen ? Math.max(1, Math.floor(n / 2)) : 0, sh: item.screen ? R(Hw - p.screenH) : 0, op: opCalc };
       return { pieces: P, glass: G, sashCount: n, acc: acc, net: { Wn: W, Hn: Hw }, sashW: lw, sashH: lh, screen: null, pvcNote: openNote, calc: calc };
