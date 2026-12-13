@@ -1,6 +1,6 @@
 window.LIBDATA = window.LIBDATA || [];  /* PVC MASTER: no aluminium reference library in this build */
 // PVC MASTER extensions (v10.2+): PWA, status flow, send warnings, backups, quote branding
-var APP_VER = '2.0.0-beta.10';
+var APP_VER = '2.0.0-beta.11';
 STATUS = ['مسودة', 'قيد التصنيع', 'تم التركيب', 'أُرسل للعميل', 'معتمد من العميل', 'ملغي'];
 var STATUS_ORDER = [0, 3, 4, 1, 2, 5];
 function jobDone(j) { return j.status === 2 || j.status === 5; }
@@ -556,4 +556,4 @@ function fillXco() {
   var w = $('xserw'); if (w) w.style.display = v ? 'none' : '';
   if (!v) { fillXs(); return; }
   $('xs').innerHTML = libProfOpts(v, ''); var f = $('xs').querySelector('option:not([disabled])'); if (f) $('xs').value = f.value; setXgDef();
-}
+  }
