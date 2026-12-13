@@ -182,6 +182,18 @@ function importDedCode() {
 function ensureV9() { DB.jobs.forEach(function (j) { if (j.measureDate == null) { j.measureDate = j.date ? arDateToISO(j.date) : ''; } (j.items || []).forEach(function (it) { if (it.date == null) it.date = ''; }); (j.pays || []).forEach(function (x) { if (x.date && !isISODate(x.date)) { var iso = arDateToISO(x.date); if (iso) x.date = iso; } }); }); if ((DB.v || 0) < 9) { DB.v = 9; save(); } }
 /* beta.10: أرقام الفتحات المركّبة على القطاعات. بتتاخد من قطاع «ثابت» اللي في نفس العائلة (نفس الشيت)،
    ولو مفيش بتفضل فاضية لحد ما تكتبها — مفيش رقم مخترع. */
+/* beta.10b: تصحيح تخصيمات كوم بن جرار حسب كلام خالد 14 ديسمبر:
+   عرض الضلفة = (العرض + 2.5) ÷ عدد الضلف · ارتفاع الضلفة = الارتفاع − 7 · السلك = الارتفاع − 5.
+   بيشتغل مرة واحدة، وبيغيّر قطاع «كوم بن جرار» بس (جرار ضلفة باب له أرقامه لوحده). */
+function ensureV21() {
+  if (DB.v21) return;
+  DB.sectors.forEach(function (s) {
+    if (!s.kb || !s.pvc || s.pvc.key !== 'kb::kb-slide') return;
+    s.kb.leafAdd = 2.5; s.kb.leafW = null; s.kb.leafOv = null;
+    s.kb.leafH = 7; s.kb.screenH = 5;
+  });
+  DB.v21 = true; save();
+}
 function ensureV20() {
   var ch = false;
   DB.sectors.forEach(function (s) {
@@ -208,7 +220,7 @@ function load() { try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) 
   if (ov < 4) { DB.sectors.forEach(function (s) { if (s.approved && /^PS /.test(s.name) && s.kind.indexOf('slide') === 0 && s.scrAddW == null) { s.scrAddW = 0.2; s.scrAddH = 0.2; } }); }
   if (ov < 6) { delete DB.settings.priceUnit; DB.sectors.forEach(function (s) { if (s.approved) { s.priceM2 = /^PS 6600/.test(s.name) ? 4500 : null; } delete s.pL; delete s.pM; delete s.pH; }); DB.jobs.forEach(function (j) { j.items.forEach(function (it) { delete it.tier; }); }); }
   if (ov < 6) { DB.v = 6; save(); }
-  ensureV8(); ensureV9(); ensureV10(); ensureV11(); ensureV12(); ensureV13(); ensureV14(); ensureV15(); ensureV16(); ensureV17(); ensureV18(); ensureV19(); ensureV20(); purgeGenericSectors(); }
+  ensureV8(); ensureV9(); ensureV10(); ensureV11(); ensureV12(); ensureV13(); ensureV14(); ensureV15(); ensureV16(); ensureV17(); ensureV18(); ensureV19(); ensureV20(); ensureV21(); purgeGenericSectors(); }
 // v10.8: new optional settings. Old projects are never recalculated by migration:
 // if a sliding sector already has its own glass-height deduction, the old behaviour is kept (switch is OFF) until the user turns it on.
 function ensureV13() { var S = DB.settings, fresh = defaults().sectors, ch = false;
@@ -1119,7 +1131,8 @@ function secFieldsHtml(s, i) {
 }
 function kbFormula(s) {
   var K = s.kb || {}, rows = [];
-  if (K.type === 'slide') rows = [['خصم عرض الضلفة', K.leafW], ['زيادة التقابل', K.leafOv], ['خصم ارتفاع الضلفة', K.leafH], ['خصم السكينة', K.track], ['خصم الزجاج', K.glass], ['خصم السلك', K.screenH]];
+  if (K.type === 'slide') rows = [['إضافة للعرض قبل القسمة', K.leafAdd], ['خصم ارتفاع الضلفة', K.leafH], ['خصم السكينة', K.track], ['خصم الزجاج', K.glass], ['خصم السلك', K.screenH]];
+  if (K.type === 'slide' && !(K.leafAdd != null && K.leafAdd !== '')) rows = [['خصم عرض الضلفة', K.leafW], ['زيادة التقابل', K.leafOv], ['خصم ارتفاع الضلفة', K.leafH], ['خصم السكينة', K.track], ['خصم الزجاج', K.glass], ['خصم السلك', K.screenH]];
   else if (K.type === 'turn') rows = [['خصم الضلفة', K.leafDed], ['خصم الباكتة/ناحية', K.beadDed], ['خلوص الزجاج/ناحية', K.glassClr]];
   else rows = [['خصم الباكتة/ناحية', K.fixedBead], ['خلوص الزجاج/ناحية', K.glassClr]];
   var miss = rows.filter(function (r) { return r[1] == null || r[1] === ''; }).length;
@@ -1242,7 +1255,7 @@ function kbCalcLine(cx) {
   if (cx.type === 'slide') {
     R.push(kbRow('الحلق (من غير زيادة لحام)', n1(cx.W) + ' × ' + n1(cx.H)));
     R.push(kbRow('السكينة', n1(cx.W) + ' − ' + n1(cx.track) + ' = ' + n1(cx.tw)));
-    R.push(kbRow('الضلفة', '(' + n1(cx.W) + ' − ' + n1(cx.leafW) + ') ÷ ' + cx.n + ' + ' + n1(cx.leafOv) + ' = ' + n1(cx.lw)));
+    R.push(kbRow('الضلفة', (cx.leafAdd != null) ? ('(' + n1(cx.W) + ' + ' + n1(cx.leafAdd) + ') ÷ ' + cx.n + ' = ' + n1(cx.lw)) : ('(' + n1(cx.W) + ' − ' + n1(cx.leafW) + ') ÷ ' + cx.n + ' + ' + n1(cx.leafOv) + ' = ' + n1(cx.lw))));
     R.push(kbRow('ارتفاع الضلفة', n1(HH) + ' − ' + n1(cx.leafH) + ' = ' + n1(cx.lh)));
     if (cx.screen) R.push(kbRow('السلك', n1(cx.lw) + ' × (' + n1(HH) + ' − ' + n1(cx.screenH) + ') = ' + n1(cx.lw) + ' × ' + n1(cx.sh) + ' · عدد ' + cx.sc));
     R.push(kbRow('الزجاج', n1(cx.lw) + ' − ' + n1(cx.glass) + ' = ' + n1(cx.gw) + ' × ' + n1(cx.gh)));
@@ -1263,7 +1276,7 @@ function kbCalcLine(cx) {
 function kbFieldsHtml(s, i) {
   var K = s.kb, f = function (lbl, k, st) { return '<div><label>' + lbl + '</label><input type="number" step="' + (st || 0.05) + '" inputmode="decimal" value="' + (K[k] == null ? '' : K[k]) + '" onchange="setKb(' + i + ',\'' + k + '\',this.value)"></div>'; };
   var h = '<details style="margin-top:6px"' + (UI.editDed ? ' open' : '') + '><summary style="cursor:pointer;font-weight:700">📐 أرقام كوم بن (من شيتات المهندس)</summary><div class="muted">دي الأرقام اللي الشيتات الخمسة ماشية عليها. عدّلها من هنا لو وصلت أرقام تانية — من غير ما الكود يتغير.</div><div class="row">';
-  if (K.type === 'slide') h += f('خصم عرض الضلفة', 'leafW') + f('زيادة التقابل للضلفة', 'leafOv') + f('خصم ارتفاع الضلفة', 'leafH') + f('خصم السكينة من العرض', 'track') + f('خصم الزجاج من الضلفة', 'glass') + f('خصم ارتفاع السلك', 'screenH');
+  if (K.type === 'slide') h += f('إضافة للعرض قبل القسمة (العرض + ؟)', 'leafAdd') + f('خصم ارتفاع الضلفة', 'leafH') + f('خصم السكينة من العرض', 'track') + f('خصم الزجاج من الضلفة', 'glass') + f('خصم ارتفاع السلك', 'screenH');
   else if (K.type === 'turn') h += f('خصم الضلفة', 'leafDed') + f('خصم الباكتة لكل ناحية', 'beadDed') + f('خلوص الزجاج لكل ناحية', 'glassClr');
   else h += f('خصم الباكتة لكل ناحية', 'fixedBead') + f('خلوص الزجاج لكل ناحية', 'glassClr');
   h += '</div>';
