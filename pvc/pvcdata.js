@@ -1877,11 +1877,12 @@ window.PVC_SECTORS = [
   },
   "kb": {
    "type": "slide",
-   "leafW": 6,
-   "leafOv": 3.75,
-   "leafH": 7.8,
+   "leafW": null,
+   "leafOv": null,
+   "leafAdd": 2.5,
+   "leafH": 7,
    "glass": 13.2,
-   "screenH": 5.5,
+   "screenH": 5,
    "track": 8.3,
    "frameV": "leaves"
   },
