@@ -156,5 +156,130 @@
 </footer>
 
 <script defer src="assets/app.js"></script>
+<style>
+  #aluChatBtn{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom) + var(--alu-lift, 0px));left:16px;z-index:99998;display:flex;align-items:center;gap:8px;
+    background:#0f2740;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  #aluChatBtn[aria-expanded="true"]{--alu-lift:0px!important}
+  .aluPrivacy{color:#25394c;background:#f4f6f9;font-size:11px;padding:4px 12px}
+  #aluChatBtn:hover{background:#15395c}
+  #aluChatBox{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:16px;z-index:99999;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);
+    background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;
+    font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl}
+  #aluChatBox.open{display:flex}
+  .aluHead{background:#0f2740;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+  .aluHead b{font-size:15px}
+  .aluHead span{font-size:12px;opacity:.8;display:block;margin-top:2px}
+  .aluClose{background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+  #aluMsgs{flex:1;overflow-y:auto;padding:12px;background:#f4f6f9;display:flex;flex-direction:column;gap:8px}
+  .aluMsg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .aluBot{background:#fff;color:#1a1a1a;align-self:flex-start;border:1px solid #e3e7ee}
+  .aluUser{background:#0f2740;color:#fff;align-self:flex-end}
+  .aluFoot{display:flex;gap:8px;padding:10px;border-top:1px solid #e6e9ef;background:#fff}
+  #aluInput{flex:1;min-width:0;border:1px solid #d7dce4;border-radius:10px;padding:10px;font-size:14px;resize:none;max-height:70px;font-family:inherit;direction:rtl}
+  #aluSend{background:#c9a227;color:#12233a;border:none;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;font-size:14px}
+  #aluSend:disabled{opacity:.5;cursor:default}
+</style>
+<button id="aluChatBtn" type="button" aria-label="اسأل عن ALU MASTER" aria-controls="aluChatBox" aria-expanded="false">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.8-.8L3 21l1.9-5.3a8.3 8.3 0 0 1-.9-3.7A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+  اسأل عن ALU MASTER
+</button>
+<div id="aluChatBox" role="dialog" dir="rtl" aria-label="مساعد ALU MASTER الآلي">
+  <div class="aluHead">
+    <div><b>ألو ماستر</b><span>مساعد آلي للرد على أسئلة البرنامج</span></div>
+    <button class="aluClose" id="aluClose" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div id="aluMsgs" role="log" aria-live="polite"></div>
+  <div class="aluPrivacy">ما تبعتش كلمات سر أو أكواد تفعيل أو بيانات دفع.</div>
+  <div class="aluFoot">
+    <textarea id="aluInput" rows="1" maxlength="1000" aria-label="سؤالك عن البرنامج" placeholder="اكتب سؤالك…"></textarea>
+    <button id="aluSend" type="button">إرسال</button>
+  </div>
+</div>
+<script>
+(function () {
+  var ENDPOINT = "https://alu-bot.khaledmoali911.workers.dev/chat";
+  var MAX = 1000;
+  var box = document.getElementById("aluChatBox");
+  var msgs = document.getElementById("aluMsgs");
+  var input = document.getElementById("aluInput");
+  var sendBtn = document.getElementById("aluSend");
+  var launch = document.getElementById("aluChatBtn");
+  var sid = "s" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  try { sid = localStorage.getItem("alu_sid") || sid; localStorage.setItem("alu_sid", sid); } catch (_) {}
+  var downloadLinks = document.querySelectorAll("#download a.btn, a[href='alu-master.html#download']");
+  function place() {
+    launch.style.setProperty("--alu-lift", "0px");
+    if (box.classList.contains("open")) return;
+    var r = launch.getBoundingClientRect(), lift = 0;
+    for (var pass=0; pass < downloadLinks.length; pass++) {
+      var old = lift;
+      downloadLinks.forEach(function (link) {
+        var a = link.getBoundingClientRect();
+        if (a.right > r.left && a.left < r.right && a.top < r.bottom - lift && a.bottom > r.top - lift) lift = Math.max(lift, r.bottom - a.top + 8);
+      });
+      if (old === lift) break;
+    }
+    launch.style.setProperty("--alu-lift", lift + "px");
+  }
+  window.addEventListener("scroll", place, {passive:true});
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+  place();
+  var started = false;
+
+  function add(text, who) {
+    var d = document.createElement("div");
+    d.className = "aluMsg " + (who === "user" ? "aluUser" : "aluBot");
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  launch.addEventListener("click", function () {
+    box.classList.toggle("open");
+    launch.setAttribute("aria-expanded", box.classList.contains("open"));
+    place();
+    if (box.classList.contains("open")) {
+      if (!started) { started = true; add("أهلاً بيك في ألو ماستر 👋 البرنامج بيحسب ويقطّع ويسعّر الشبابيك والأبواب. بتشتغل في إيه؟", "bot"); }
+      if (matchMedia("(pointer:fine)").matches) input.focus();
+    }
+  });
+  function close() { box.classList.remove("open"); launch.setAttribute("aria-expanded", "false"); place(); launch.focus({preventScroll:true}); }
+  document.getElementById("aluClose").addEventListener("click", close);
+  box.addEventListener("keydown", function(e) { if (e.key === "Escape") close(); });
+
+  function send() {
+    var text = input.value.trim().slice(0, MAX);
+    if (!text || sendBtn.disabled) return;
+    add(text, "user");
+    input.value = "";
+    input.style.height = "auto";
+    sendBtn.disabled = true;
+    var typing = add("…", "bot");
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sessionId: sid, message: text })
+    }).then(function (r) { if (!r.ok) throw new Error("chat unavailable"); return r.json(); }).then(function (data) {
+      typing.textContent = (data && data.reply) ? data.reply : "معلش، حصلت مشكلة. جرب تاني أو ابعتلنا رسالة على الصفحة.";
+      msgs.scrollTop = msgs.scrollHeight;
+    }).catch(function () {
+      typing.textContent = "معلش، النت قطع. جرب تاني.";
+    }).then(function () { sendBtn.disabled = false; input.focus(); });
+  }
+
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  input.addEventListener("input", function () {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 70) + "px";
+  });
+})();
+</script>
+
 </body>
 </html>
