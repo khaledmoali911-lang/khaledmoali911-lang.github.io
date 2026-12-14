@@ -1,23 +1,23 @@
 {
-  "versionCode": 115,
-  "versionName": "10.10.0",
-  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.0.apk",
-  "notes": "تحديث 10.10.0: قايمة القطاعات اتنضفت — كل قطاع مرة واحدة جوه شركته، و«قطاعاتي» بقت للقطاعات اللي مش تابعة لشركة. كتالوج الشريف اتضاف كمرجع لكل قطاع: صفحة جدول المواصفات، مقاسات الحلق والدرفة، أقصى سمك زجاج، أقصى وزن درفة، والتراكب من كل ناحية بدرجة ثقته، ووزن المتر بالكود. وتحذير أحمر في البند لو المقاس أو الزجاج أو الوزن عدّى حد النظام. أنظمة جديدة بأسمائها من الكتالوج: ROCK 60 · CLASSIC 80 · SAMBA 40 · VOLTA 40 · TEMPO 84 · ALTO 70 · TENDU 120. أرقام التقسيم اللي عندك ما اتلمستش.",
+  "versionCode": 116,
+  "versionName": "10.10.1",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.1.apk",
+  "notes": "تحديث 10.10.1: البرنامج بقى محمي بكود التفعيل — أي جهاز من غير كود ساري بيتقفل عليه، والكود الساري بيفتح عادي ولو مفيش إنترنت. وشيلنا قسم «الشركات المضافة» من الإعدادات (القطاعات واختيار الشركة زي ما هما). وقايمة القطاعات اتنضفت: كل قطاع مرة واحدة جوه شركته، وأسماء المفصلي بقت «النظام — شباك مفصلي».",
   "android": {
-    "version": "10.10.0",
-    "versionCode": 115,
+    "version": "10.10.1",
+    "versionCode": 116,
     "sizeBytes": 669725,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.0.apk",
-    "md5": "542489bc7668cd3d4053f21daa9dac4b"
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
+    "md5": "4a136336b818549bc925e6c71cc0db88"
   },
   "web": {
-    "version": "10.10.0",
+    "version": "10.10.1",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.10.0",
-    "sizeBytes": 158999455,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.10.0.zip",
-    "md5": "a315c3462647b970c364128bdaeda510"
+    "version": "10.10.1",
+    "sizeBytes": 158999355,
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.10.1.zip",
+    "md5": "440b1a25daf4f3399e5138eaed645f63"
   }
 }
