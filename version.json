@@ -1,23 +1,23 @@
 {
-  "versionCode": 118,
-  "versionName": "10.10.3",
-  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.3.apk",
-  "notes": "تحديث 10.10.3: إصلاح اختيار القطاع — القايمة كانت بترجع لأول قطاع في الشركة بعد أي تحديث للشاشة، فكان ممكن تختار PS 4800 وتلاقي PS 6600 (وتخصيمة غلط). دلوقتي كل قطاع بيفضل مختار وبيفتح على نفسه، وقطاعات المكتبة بتتعرض بتخصيماتها الصح. وكمان المدة بقت بتتسجل بالدقايق (نص ساعة وساعة ونص). وعرض السعر للعميل بقى فيه سطر «إجمالي الأمتار» (مجموع العرض×الارتفاع×العدد).",
+  "versionCode": 119,
+  "versionName": "10.10.4",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
+  "notes": "تحديث 10.10.4: نافذة «إصدار جديد» بقت تظهر فوق شاشة إنشاء الحساب (كانت مستخبية وراها). ولو دوست «مش دلوقتي» هتفضل تفكرك كل يوم لحد ما تحدّث. مفيش أي تغيير في الحساب أو القطاعات أو التخصيمات.",
   "android": {
-    "version": "10.10.3",
-    "versionCode": 118,
+    "version": "10.10.4",
+    "versionCode": 119,
     "sizeBytes": 669725,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.3.apk",
-    "md5": "9a6142d9bf7d00d7b12edae9368d1f0c"
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
+    "md5": "1a73d424293339067e92d5d65ab4b007"
   },
   "web": {
-    "version": "10.10.3",
+    "version": "10.10.4",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.10.3",
-    "sizeBytes": 159000071,
-    "url": "https://alumaster-win-10103.surge.sh/ALU-MASTER-Windows-10.10.3.zip",
-    "md5": "3fbf6748e8332a69fd9c227abb9595fc"
+    "version": "10.10.4",
+    "sizeBytes": 159000064,
+    "url": "https://alumaster-win-10104.surge.sh/ALU-MASTER-Windows-10.10.4.zip",
+    "md5": "c1a1d230d8c0cfb400ee958ee644c185"
   }
 }
