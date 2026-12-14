@@ -1,23 +1,23 @@
 {
-  "versionCode": 116,
-  "versionName": "10.10.1",
-  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.1.apk",
-  "notes": "تحديث 10.10.1: البرنامج بقى محمي بكود التفعيل — أي جهاز من غير كود ساري بيتقفل عليه، والكود الساري بيفتح عادي ولو مفيش إنترنت. وشيلنا قسم «الشركات المضافة» من الإعدادات (القطاعات واختيار الشركة زي ما هما). وقايمة القطاعات اتنضفت: كل قطاع مرة واحدة جوه شركته، وأسماء المفصلي بقت «النظام — شباك مفصلي».",
+  "versionCode": 118,
+  "versionName": "10.10.3",
+  "apk": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.3.apk",
+  "notes": "تحديث 10.10.3: إصلاح اختيار القطاع — القايمة كانت بترجع لأول قطاع في الشركة بعد أي تحديث للشاشة، فكان ممكن تختار PS 4800 وتلاقي PS 6600 (وتخصيمة غلط). دلوقتي كل قطاع بيفضل مختار وبيفتح على نفسه، وقطاعات المكتبة بتتعرض بتخصيماتها الصح. وكمان المدة بقت بتتسجل بالدقايق (نص ساعة وساعة ونص). وعرض السعر للعميل بقى فيه سطر «إجمالي الأمتار» (مجموع العرض×الارتفاع×العدد).",
   "android": {
-    "version": "10.10.1",
-    "versionCode": 116,
+    "version": "10.10.3",
+    "versionCode": 118,
     "sizeBytes": 669725,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-    "md5": "4a136336b818549bc925e6c71cc0db88"
+    "url": "https://alumaster-app.surge.sh/ALU-MASTER-v10.10.3.apk",
+    "md5": "9a6142d9bf7d00d7b12edae9368d1f0c"
   },
   "web": {
-    "version": "10.10.1",
+    "version": "10.10.3",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.10.1",
-    "sizeBytes": 158999355,
-    "url": "https://alumaster-app.surge.sh/ALU-MASTER-Windows-10.10.1.zip",
-    "md5": "440b1a25daf4f3399e5138eaed645f63"
+    "version": "10.10.3",
+    "sizeBytes": 159000071,
+    "url": "https://alumaster-win-10103.surge.sh/ALU-MASTER-Windows-10.10.3.zip",
+    "md5": "3fbf6748e8332a69fd9c227abb9595fc"
   }
 }
