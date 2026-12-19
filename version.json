@@ -1,23 +1,23 @@
 {
-  "versionCode": 147,
-  "versionName": "10.13.5",
+  "versionCode": 149,
+  "versionName": "10.13.7",
   "apk": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-  "notes": "تحديث 10.13.5: محسّن الهالك في شاشة التقطيع — أطوال أعواد متعددة (650 افتراضي)، وملخص الهالك بالمتر والنسبة والكيلو والجنيه، وهالك كل عود، وخريطة قص تتطبع. التحديث من جوه البرنامج بقى يفتح المتصفح.",
+  "notes": "تحديث 10.13.7:\n• شكل جديد للبرنامج كله: ألوان وخط وأزرار وأيقونات خطوط بدل الإيموجي.\n• جنب اسم كل تبويب جوه المشروع أيقونته، والتبويبات كلها ظاهرة.\n• الصور القديمة اتشالت واتحط مكانها رسومات بنفس ألوان البرنامج، والحجم قل حوالي 190 كيلوبايت.\n• إصلاح الإشعارات اللي مش بتوصل والبرنامج مقفول، ومحسّن الهالك وخريطة القص وملخص الهالك.",
   "android": {
-    "version": "10.13.5",
-    "versionCode": 147,
-    "sizeBytes": 690328,
+    "version": "10.13.7",
+    "versionCode": 149,
+    "sizeBytes": 625195,
     "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-    "md5": "698300f7da7f4466ae6cb2f83979de10"
+    "md5": "108e72925e990ac0264cc56aa6872e6d"
   },
   "web": {
-    "version": "10.13.5",
+    "version": "10.13.7",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.13.5",
-    "sizeBytes": 158322761,
-    "url": "https://alumaster-win-10135.surge.sh/ALU-MASTER-Windows-10.13.5.zip",
-    "md5": "e0f3caa614f4851aad458fb5c7623e5e"
+    "version": "10.13.7",
+    "sizeBytes": 158251048,
+    "url": "https://alumaster-win-10137.surge.sh/ALU-MASTER-Windows-10.13.7.zip",
+    "md5": "e025320b473cc6b4040b6ac706f0dcae"
   }
 }
