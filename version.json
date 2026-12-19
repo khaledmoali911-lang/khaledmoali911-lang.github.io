@@ -1,23 +1,23 @@
 {
-  "versionCode": 119,
-  "versionName": "10.10.4",
+  "versionCode": 147,
+  "versionName": "10.13.5",
   "apk": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-  "notes": "تحديث 10.10.4: نافذة «إصدار جديد» بقت تظهر فوق شاشة إنشاء الحساب (كانت مستخبية وراها). ولو دوست «مش دلوقتي» هتفضل تفكرك كل يوم لحد ما تحدّث. مفيش أي تغيير في الحساب أو القطاعات أو التخصيمات.",
+  "notes": "تحديث 10.13.5: محسّن الهالك في شاشة التقطيع — أطوال أعواد متعددة (650 افتراضي)، وملخص الهالك بالمتر والنسبة والكيلو والجنيه، وهالك كل عود، وخريطة قص تتطبع. التحديث من جوه البرنامج بقى يفتح المتصفح.",
   "android": {
-    "version": "10.10.4",
-    "versionCode": 119,
-    "sizeBytes": 669725,
+    "version": "10.13.5",
+    "versionCode": 147,
+    "sizeBytes": 690328,
     "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-    "md5": "1a73d424293339067e92d5d65ab4b007"
+    "md5": "698300f7da7f4466ae6cb2f83979de10"
   },
   "web": {
-    "version": "10.10.4",
+    "version": "10.13.5",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.10.4",
-    "sizeBytes": 159000064,
-    "url": "https://alumaster-win-10104.surge.sh/ALU-MASTER-Windows-10.10.4.zip",
-    "md5": "c1a1d230d8c0cfb400ee958ee644c185"
+    "version": "10.13.5",
+    "sizeBytes": 158322761,
+    "url": "https://alumaster-win-10135.surge.sh/ALU-MASTER-Windows-10.13.5.zip",
+    "md5": "e0f3caa614f4851aad458fb5c7623e5e"
   }
 }
