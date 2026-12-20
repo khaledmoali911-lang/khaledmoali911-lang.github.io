@@ -1,23 +1,23 @@
 {
-  "versionCode": 153,
-  "versionName": "10.14.1",
+  "versionCode": 154,
+  "versionName": "10.14.2",
   "apk": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-  "notes": "تحديث 10.14.1:\n• أزرار أقسام المشروع بقت 44 بكسل بدل 30، وأسهل في اللمس.\n• أسماء التبويب اللي تحت بقت 11.5 بدل 10.5.\n• ألوان أوضح: زر الفيسبوك، وعلامة «سم»، والخط الصغير اللي تحت التسجيل.\n• زرار «عندي حساب بالفعل» والمربعات (صح) بقت أكبر وأسهل في اللمس.\n• نص البحث في المشاريع مبقى مش مقطوع.\n• الحسابات والأرقام والطباعة زي 10.14.0 بالظبط.",
+  "notes": "تحديث 10.14.2:\n• أيقونة المنبّه اللي كانت في شريط الحالة اتشالت (كانت من البرنامج نفسه).\n• المنبّه اليومي بقى دقيق من غير أيقونة، وبيشتغل في وضع توفير الطاقة.\n• إشعار «فيه تحديث جديد» بقى يوصل والبرنامج مقفول.\n• الحسابات والأرقام والطباعة زي 10.14.1 بالظبط.",
   "android": {
-    "version": "10.14.1",
-    "versionCode": 153,
+    "version": "10.14.2",
+    "versionCode": 154,
     "sizeBytes": 624926,
     "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-    "md5": "f621863dfb9ea71b045e998088e4562f"
+    "md5": "69954c17695562ce7a6a91279f823d6f"
   },
   "web": {
-    "version": "10.14.1",
+    "version": "10.14.2",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.14.1",
-    "sizeBytes": 158252688,
-    "url": "https://alumaster-win-10141.surge.sh/ALU-MASTER-Windows-10.14.1.zip",
-    "md5": "e0cd641bb02a8454378ebe331a77129d"
+    "version": "10.14.2",
+    "sizeBytes": 158252685,
+    "url": "https://alumaster-win-10142.surge.sh/ALU-MASTER-Windows-10.14.2.zip",
+    "md5": "157adae200a21ce3dd170cf7efee7a0b"
   }
 }
