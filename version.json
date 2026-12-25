@@ -1,23 +1,23 @@
 {
-  "versionCode": 160,
-  "versionName": "10.15.5",
+  "versionCode": 161,
+  "versionName": "10.15.6",
   "apk": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-  "notes": "تحديث 10.15.5:\n• رسمة صغيرة لكل قطاع في كشف المشتريات — جنب اسم القطاع في جدول الألوميتال (على الشاشة وفي الطباعة/PDF).\n• نفس الرسمة في تقرير التقطيع جنب اسم كل مجموعة، وفي قائمة المشتريات العامة.\n• الرسمة بتوضح نوع القطاع: مفصلي (بمفصلات ومقبض) أو جرار (بعدد الدرف).\n• الحسابات والأرقام والأسعار زي 10.15.4 بالظبط.",
+  "notes": "تحديث 10.15.6:\n• «مع سلك» مفعّل افتراضيًا في الجرار ومطفي في المفصلي.\n• تنظيف القطاعات: شيل المكرر وكل قطاع تحت شركته.\n• الحاسبة السريعة بالشركات.\n• رسمة القطاع في بند المشتريات بس.",
   "android": {
-    "version": "10.15.5",
-    "versionCode": 160,
-    "sizeBytes": 641431,
+    "version": "10.15.6",
+    "versionCode": 161,
+    "sizeBytes": 641500,
     "url": "https://alumaster-app.surge.sh/ALU-MASTER.apk",
-    "md5": "42c56036feb5361bf2cef7ed40f9a432"
+    "md5": "18f46c3b4cb6a910661ec71920706211"
   },
   "web": {
-    "version": "10.15.5",
+    "version": "10.15.6",
     "url": "https://alumaster-app.surge.sh/"
   },
   "windows": {
-    "version": "10.14.2",
-    "sizeBytes": 158252685,
-    "url": "https://alumaster-win-10142.surge.sh/ALU-MASTER-Windows-10.14.2.zip",
-    "md5": "157adae200a21ce3dd170cf7efee7a0b"
+    "version": "10.15.5",
+    "sizeBytes": 158234111,
+    "url": "https://alumaster-win-10155.surge.sh/ALU-MASTER-Windows-10.15.5.zip",
+    "md5": "ac950aa79f2df22e09f9a1a3ca6fe592"
   }
 }
