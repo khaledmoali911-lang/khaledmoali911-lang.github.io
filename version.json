@@ -15,9 +15,9 @@
   "url": "https://alumaster-app.surge.sh/"
  },
  "windows": {
-  "version": "10.16.6",
-  "sizeBytes": 158283995,
-  "url": "https://alumaster-win-10166.surge.sh/ALU-MASTER-Windows-10.16.6.zip",
-  "md5": "776e004e0c936e68163d6e4225448bdc"
+  "version": "10.16.7",
+  "sizeBytes": 158318477,
+  "url": "https://alumaster-win-10167.surge.sh/ALU-MASTER-Windows-10.16.7.zip",
+  "md5": "e16510ef7d12d11018e249292c0ba896"
  }
 }
